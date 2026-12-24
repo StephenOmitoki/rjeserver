@@ -19,6 +19,7 @@ Step 1: Compile all programs
 g++ create_passwd.cpp -o create_passwd -lcrypt
 g++ rje_server.cpp -o rje_server
 g++ rje_client.cpp -o rje_client -lcrypt
+g++ worker.cpp -o worker
 
 Step 2: Create the password file
 
@@ -54,22 +55,22 @@ Server: +EXEC SUCCESSFUL PID 1234 (what the pid is, different pids for the three
 
 and in the server, you should see:
 
-User alice autheticated successfully.
+User alice authenticated successfully.
 Executed command with PID : 1234
 Waiting for client connection...
 Primes: 11 13 17 19 23 29 31 37 41 43 47
 
 If the login fails, you'll see:
 Server: -INVALID ACCOUNT.
-Server: +GOODBYE
++GOODBYE
 
 Files:
 rje_server.cpp
 rje_client.cpp
 worker.cpp
 create_passwd.cpp
-passwd.txt
-README.txt
+passwd.txt (made by create_passwd)
+README.md
 
 
 Requirements: Ubuntu 24.04.2 LTS

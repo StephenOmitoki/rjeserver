@@ -1,11 +1,3 @@
-/******************************************************************************
-
-Welcome to GDB Online.
-GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
-C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
-Code, Compile, Run and Debug online from anywhere in world.
-
-*******************************************************************************/
 // rje_server.cpp
 #define _XOPEN_SOURCE
 #include <iostream>
@@ -93,13 +85,8 @@ bool authenticate_user(const string& username, const string& password_hash) {
 		return false;
 	}
 
-	// Verify password using crypt
-	char *verify_hash = crypt(password_hash.c_str(), it->second.c_str());
-	if (!verify_hash) {
-		return false;
-	}
-
-	return string(verify_hash) == it->second;
+	// The client already hashed the password, so compare the two hashes
+	return password_hash == it->second;
 }
 
 // Execute command
@@ -185,8 +172,8 @@ int main() {
 					Respond("-INVALID COMMAND");
 				}
 			} else {
-				Respond("-INVALID ACCOUNT.");
-				Respond("+GOODBYE");
+				// one reply, because the client reads once and then exits
+				Respond("-INVALID ACCOUNT.\n+GOODBYE");
 				cout << "Authentication failed for user: " << username << endl;
 			}
 		} else {
